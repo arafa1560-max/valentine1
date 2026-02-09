@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine</title>
+
+<style>
+body{
+    text-align:center;
+    font-family:Arial;
+    background:#ffe6f0;
+    margin-top:100px;
+    overflow:hidden;
+}
+
+h1{
+    font-size:40px;
+}
+
+button{
+    padding:15px 30px;
+    font-size:20px;
+    margin:20px;
+    cursor:pointer;
+    border:none;
+    border-radius:10px;
+}
+
+#yes{
+    background-color:#ff4d6d;
+    color:white;
+    transition:0.3s;
+}
+
+#no{
+    background-color:gray;
+    color:white;
+}
+
+/* القلوب والورود */
+.emoji{
+    position:absolute;
+    font-size:40px;
+    animation:float 4s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Would you be my Valentine? ❤️</h1>
+
+<button id="yes">Yes</button>
+<button id="no">No</button>
+
+<script>
+
+let yesBtn = document.getElementById("yes");
+let noBtn = document.getElementById("no");
+
+let size = 20;
+
+// عند الضغط على No يكبر Yes
+noBtn.addEventListener("click", () => {
+    size += 10;
+    yesBtn.style.fontSize = size + "px";
+    yesBtn.style.padding = (size/2) + "px " + size + "px";
+
+    if(size > 100){
+        noBtn.style.display = "none";
+    }
+});
+
+// إنشاء قلوب وورود
+function createLove(){
+
+    let symbols = ["❤️","🌹","💖","🌸","💕"];
+
+    setInterval(() => {
+
+        let love = document.createElement("div");
+        love.classList.add("emoji");
+        love.innerHTML = symbols[Math.floor(Math.random()*symbols.length)];
+
+        love.style.left = Math.random()*100 + "vw";
+
+        document.body.appendChild(love);
+
+        setTimeout(()=>{
+            love.remove();
+        },4000);
+
+    },300);
+}
+
+// عند الضغط على Yes
+yesBtn.addEventListener("click", () => {
+
+    createLove();
+
+    // ارسال اشعار لك عبر Formspree
+    fetch("https://formspree.io/f/YOUR_FORM_ID", {
+        method: "POST",
+        body: JSON.stringify({ answer: "She pressed YES ❤️" }),
+        headers: {
+            "Content-Type": "application/json"
+        }
+    });
+
+});
+
+</script>
+
+</body>
+</html>
